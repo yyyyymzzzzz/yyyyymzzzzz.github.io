@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+
+
+    <title>基于RoboMaster比赛自瞄系统的卡尔曼滤波器教程 | Mingzhe Ye&#39;s Blog</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="一个用于学习卡尔曼滤波器的交互式教程项目，通过实现二维装甲板跟踪系统来帮助理解卡尔曼滤波的原理和应用。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="基于RoboMaster比赛自瞄系统的卡尔曼滤波器教程">
+    <meta property="og:url" content="http://example.com/2025/12/23/kalman-filter-tutorial/index.html">
+    <meta property="og:site_name" content="Mingzhe Ye&#39;s Blog">
+    <meta property="og:description" content="一个用于学习卡尔曼滤波器的交互式教程项目，通过实现二维装甲板跟踪系统来帮助理解卡尔曼滤波的原理和应用。">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="article:published_time" content="2025-12-23T00:00:00.000Z">
+    <meta property="article:modified_time" content="2025-12-23T00:00:00.000Z">
+    <meta property="article:author" content="Mingzhe Ye">
+    <meta property="article:tag" content="Kalman Filter">
+    <meta property="article:tag" content="RoboMaster">
+    <meta property="article:tag" content="Computer Vision">
+    <meta property="article:tag" content="Python">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="alternate" href="/atom.xml" title="Mingzhe Ye's Blog" type="application/atom+xml">
+
+
+    <link rel="shortcut icon" href="/favicon.png">
+
+
+
+    <link rel="stylesheet" href="/css/style.css">
+
+
+
+    <link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+    <meta name="generator" content="Hexo 7.3.0">
+</head>
+
+<body>
+    <div id="container">
+        <div id="wrap">
+            <header id="header">
+                <div id="banner"></div>
+                <div id="header-outer" class="outer">
+                    <div id="header-title" class="inner">
+                        <h1 id="logo-wrap">
+                            <a href="/" id="logo">Mingzhe Ye's Blog</a>
+                        </h1>
+
+                        <h2 id="subtitle-wrap">
+                            <a href="/" id="subtitle">上海交通大学 | 机械工程 ｜ 机器人</a>
+                        </h2>
+
+                    </div>
+                    <div id="header-inner" class="inner">
+                        <nav id="main-nav">
+                            <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+
+                            <a class="main-nav-link" href="/">Home</a>
+
+                            <a class="main-nav-link" href="/archives">Archives</a>
+
+                        </nav>
+                        <nav id="sub-nav">
+
+
+                            <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+
+                            <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+                        </nav>
+                        <div id="search-form-wrap">
+                            <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form">
+                                <input type="search" name="q" class="search-form-input" placeholder="Search"><button
+                                    type="submit" class="search-form-submit">&#xF002;</button><input type="hidden"
+                                    name="sitesearch" value="http://example.com">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="outer">
+                <section id="main">
+                    <article id="post-kalman-filter-tutorial" class="h-entry article article-type-post"
+                        itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+                        <div class="article-meta">
+                            <a href="/2025/12/23/kalman-filter-tutorial/" class="article-date">
+                                <time class="dt-published" datetime="2025-12-23T00:00:00.000Z"
+                                    itemprop="datePublished">2025-12-23</time>
+                            </a>
+
+                        </div>
+                        <div class="article-inner">
+
+
+                            <header class="article-header">
+
+
+                                <h1 class="p-name article-title" itemprop="headline name">
+                                    基于RoboMaster比赛自瞄系统的卡尔曼滤波器教程
+                                </h1>
+
+
+                            </header>
+
+                            <div class="e-content article-entry" itemprop="articleBody">
+
+                                <h2 id="项目简介"><a href="#项目简介" class="headerlink" title="项目简介"></a>项目简介</h2>
+
+                                <p>这是一个用于学习卡尔曼滤波器的交互式教程项目，通过实现二维装甲板跟踪系统来帮助理解卡尔曼滤波的原理和应用。仓库内包含<a target="_blank"
+                                        rel="noopener"
+                                        href="https://github.com/yyyyymzzzzz/Kalman-Filter-Tutorial/blob/main/Kalman-Filter-Tutorial.pdf">教程PDF文档</a>和以RoboMaster比赛中自瞄系统为背景的代码填空练习。
+                                </p>
+
+                                <p style="text-align: center;">
+                                    <a target="_blank" rel="noopener"
+                                        href="https://github.com/yyyyymzzzzz/Kalman-Filter-Tutorial">
+                                        <img src="https://img.shields.io/github/stars/yyyyymzzzzz/Kalman-Filter-Tutorial?style=social"
+                                            alt="GitHub stars">
+                                    </a>
+                                    <a target="_blank" rel="noopener"
+                                        href="https://github.com/yyyyymzzzzz/Kalman-Filter-Tutorial">
+                                        <img src="https://img.shields.io/badge/GitHub-View%20Repository-blue?logo=github"
+                                            alt="View on GitHub">
+                                    </a>
+                                </p>
+
+                                <h2 id="教程PDF"><a href="#教程PDF" class="headerlink" title="教程PDF"></a>📖 教程PDF在线查看</h2>
+                                <p>你可以直接在下方预览完整的PDF教程文档，也可以<a target="_blank" rel="noopener"
+                                        href="https://github.com/yyyyymzzzzz/Kalman-Filter-Tutorial/raw/main/Kalman-Filter-Tutorial.pdf">下载PDF</a>进行离线学习。
+                                </p>
+
+                                <div
+                                    style="width: 100%; height: 800px; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; margin: 20px 0;">
+                                    <iframe
+                                        src="https://docs.google.com/viewer?url=https://github.com/yyyyymzzzzz/Kalman-Filter-Tutorial/raw/main/Kalman-Filter-Tutorial.pdf&embedded=true"
+                                        style="width: 100%; height: 100%; border: none;" title="卡尔曼滤波器教程PDF">
+                                    </iframe>
+                                </div>
+
+                                <p style="text-align: center; margin-top: 10px; color: #666; font-size: 0.9em;">
+                                    如果PDF预览无法显示，请<a target="_blank" rel="noopener"
+                                        href="https://github.com/yyyyymzzzzz/Kalman-Filter-Tutorial/blob/main/Kalman-Filter-Tutorial.pdf">点击这里在GitHub上查看</a>
+                                    或<a target="_blank" rel="noopener"
+                                        href="https://github.com/yyyyymzzzzz/Kalman-Filter-Tutorial/raw/main/Kalman-Filter-Tutorial.pdf">直接下载</a>。
+                                </p>
+
+                                <h2 id="项目特点"><a href="#项目特点" class="headerlink" title="项目特点"></a>项目特点</h2>
+                                <ul>
+                                    <li>📚 <strong>交互式学习</strong>：通过 Jupyter Notebook 提供逐步指导</li>
+                                    <li>🎯 <strong>实战应用</strong>：基于真实的装甲板检测数据进行跟踪</li>
+                                    <li>📊 <strong>可视化展示</strong>：实时显示跟踪结果、预测轨迹和误差</li>
+                                    <li>🔧 <strong>填空式教学</strong>：通过完成 TODO 项目深入理解算法原理</li>
+                                </ul>
+
+                                <h2 id="功能特性"><a href="#功能特性" class="headerlink" title="功能特性"></a>功能特性</h2>
+
+                                <h3 id="卡尔曼滤波器实现"><a href="#卡尔曼滤波器实现" class="headerlink" title="卡尔曼滤波器实现"></a>卡尔曼滤波器实现
+                                </h3>
+                                <ul>
+                                    <li><strong>状态向量</strong>：[x, y, vx, vy] - 包含位置和速度</li>
+                                    <li><strong>运动模型</strong>：恒定速度模型（CV Model）</li>
+                                    <li><strong>可调参数</strong>：
+                                        <ul>
+                                            <li>位置过程噪声（POSITION_PROCESS_NOISE）</li>
+                                            <li>速度过程噪声（VELOCITY_PROCESS_NOISE）</li>
+                                            <li>观测噪声（MEASUREMENT_NOISE）</li>
+                                            <li>初始不确定性（INITIAL_UNCERTAINTY）</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+
+                                <h3 id="跟踪功能"><a href="#跟踪功能" class="headerlink" title="跟踪功能"></a>跟踪功能</h3>
+                                <ol>
+                                    <li><strong>实时跟踪</strong>：基于视频帧的装甲板实时跟踪</li>
+                                    <li><strong>未来预测</strong>：预测指定时间后的目标位置</li>
+                                    <li><strong>误差计算</strong>：对比预测位置与真实位置，计算预测误差</li>
+                                    <li><strong>轨迹可视化</strong>：显示历史轨迹、当前跟踪位置和预测位置</li>
+                                </ol>
+
+                                <h2 id="环境要求"><a href="#环境要求" class="headerlink" title="环境要求"></a>环境要求</h2>
+
+                                <h3 id="Python-版本"><a href="#Python-版本" class="headerlink" title="Python 版本"></a>Python
+                                    版本</h3>
+                                <ul>
+                                    <li>Python 3.7+</li>
+                                </ul>
+
+                                <h3 id="依赖库"><a href="#依赖库" class="headerlink" title="依赖库"></a>依赖库</h3>
+                                <figure class="highlight bash">
+                                    <table>
+                                        <tr>
+                                            <td class="gutter">
+                                                <pre><span class="line">1</span><br></pre>
+                                            </td>
+                                            <td class="code">
+                                                <pre><span class="line">pip install numpy opencv-python jupyter</span><br></pre>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </figure>
+
+                                <h2 id="教程内容"><a href="#教程内容" class="headerlink" title="教程内容"></a>教程内容</h2>
+
+                                <h3 id="第一部分：基础知识"><a href="#第一部分：基础知识" class="headerlink"
+                                        title="第一部分：基础知识"></a>第一部分：基础知识</h3>
+                                <ol>
+                                    <li><strong>导入库和配置</strong>：配置项目所需的依赖和参数</li>
+                                    <li><strong>卡尔曼滤波器类</strong>：实现核心算法
+                                        <ul>
+                                            <li>状态转移矩阵 A</li>
+                                            <li>观测矩阵 H</li>
+                                            <li>过程噪声矩阵 Q</li>
+                                            <li>观测噪声矩阵 R</li>
+                                            <li>预测（Predict）步骤</li>
+                                            <li>更新（Update）步骤</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>数据解析</strong>：读取装甲板检测数据</li>
+                                    <li><strong>跟踪逻辑</strong>：实现完整的跟踪流程</li>
+                                </ol>
+
+                                <h3 id="第二部分：可视化"><a href="#第二部分：可视化" class="headerlink" title="第二部分：可视化"></a>第二部分：可视化
+                                </h3>
+                                <ul>
+                                    <li>🟢 <strong>绿色</strong>：当前帧检测结果</li>
+                                    <li>🔵 <strong>蓝色</strong>：历史跟踪轨迹</li>
+                                    <li>🟣 <strong>紫红色</strong>：当前跟踪位置</li>
+                                    <li>🔴 <strong>红色</strong>：预测未来位置</li>
+                                    <li>🟡 <strong>黄色</strong>：未来真实位置（Ground Truth）</li>
+                                </ul>
+
+                                <h3 id="第三部分：进阶（附加题）"><a href="#第三部分：进阶（附加题）" class="headerlink"
+                                        title="第三部分：进阶（附加题）"></a>第三部分：进阶（附加题）</h3>
+                                <p><strong>Singer 模型</strong>：学习如何跟踪高机动性目标</p>
+
+                                <h2 id="调参建议"><a href="#调参建议" class="headerlink" title="调参建议"></a>调参建议</h2>
+
+                                <h3 id="噪声参数调优"><a href="#噪声参数调优" class="headerlink" title="噪声参数调优"></a>噪声参数调优</h3>
+                                <ol>
+                                    <li><strong>位置过程噪声</strong>（POSITION_PROCESS_NOISE = 1.0）
+                                        <ul>
+                                            <li>增大：对模型预测信任度降低，更依赖观测</li>
+                                            <li>减小：对模型预测信任度增加，平滑效果更强</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>速度过程噪声</strong>（VELOCITY_PROCESS_NOISE = 10.0）
+                                        <ul>
+                                            <li>增大：允许速度有更大变化，适应性更强</li>
+                                            <li>减小：速度变化更平稳，适合匀速运动</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>观测噪声</strong>（MEASUREMENT_NOISE = 10.0）
+                                        <ul>
+                                            <li>增大：对观测数据信任度降低，滤波效果更强</li>
+                                            <li>减小：对观测数据信任度增加，跟随性更好</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+
+                                <h3 id="针对不同场景"><a href="#针对不同场景" class="headerlink" title="针对不同场景"></a>针对不同场景</h3>
+                                <ul>
+                                    <li><strong>匀速运动</strong>：减小速度过程噪声，增大观测噪声</li>
+                                    <li><strong>随机运动</strong>：增大速度过程噪声，适当减小观测噪声</li>
+                                    <li><strong>观测噪声大</strong>：增大观测噪声参数，提高滤波效果</li>
+                                </ul>
+
+                                <h2 id="学习路径"><a href="#学习路径" class="headerlink" title="学习路径"></a>学习路径</h2>
+                                <ol>
+                                    <li>✅ 完成基础教程，理解卡尔曼滤波的预测-更新循环</li>
+                                    <li>✅ 实验不同的噪声参数，观察对跟踪效果的影响</li>
+                                    <li>✅ 尝试在 shuffle 和 uniform 两种数据上的表现差异</li>
+                                    <li>✅ （进阶）实现 Singer 模型，处理高机动性目标</li>
+                                    <li>✅ （扩展）将算法应用到自己的项目中</li>
+                                </ol>
+
+                                <h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2>
+                                <ul>
+                                    <li><a target="_blank" rel="noopener"
+                                            href="https://www.kalmanfilter.net/">卡尔曼滤波器理论</a></li>
+                                    <li><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/">Singer
+                                            模型论文</a></li>
+                                    <li>OpenCV 官方文档</li>
+                                    <li>NumPy 官方文档</li>
+                                </ul>
+
+                                <h2 id="项目链接"><a href="#项目链接" class="headerlink" title="项目链接"></a>项目链接</h2>
+                                <p>
+                                    GitHub 仓库：<a target="_blank" rel="noopener"
+                                        href="https://github.com/yyyyymzzzzz/Kalman-Filter-Tutorial">https://github.com/yyyyymzzzzz/Kalman-Filter-Tutorial</a>
+                                </p>
+
+                                <p
+                                    style="margin-top: 30px; padding: 20px; background-color: #f0f0f0; border-left: 4px solid #42b983;">
+                                    <strong>祝学习愉快！🎉</strong><br>
+                                    如果这个教程对你有帮助，欢迎在 GitHub 上给个 Star ⭐
+                                </p>
+
+
+                            </div>
+                            <footer class="article-footer">
+                                <a data-url="http://example.com/2025/12/23/kalman-filter-tutorial/"
+                                    data-id="kalman-filter-tutorial" data-title="基于RoboMaster比赛自瞄系统的卡尔曼滤波器教程"
+                                    class="article-share-link"><span class="fa fa-share">Share</span></a>
+
+
+
+                            </footer>
+                        </div>
+
+                    </article>
+
+
+                </section>
+
+                <aside id="sidebar">
+
+
+                    <div class="widget-wrap">
+                        <h3 class="widget-title">About</h3>
+                        <div class="widget" style="text-align: center;">
+                            <img src="https://avatars.githubusercontent.com/u/147311389?s=200&v=4" alt="Mingzhe Ye"
+                                style="width: 120px; height: 120px; border-radius: 50%; margin: 10px auto;">
+                            <p><strong>Mingzhe Ye</strong></p>
+                            <p>上海交通大学学生</p>
+                            <p>机械工程 ｜ 机器人</p>
+                            <div style="margin-top: 15px;">
+                                <a href="https://github.com/yyyyymzzzzz" target="_blank"
+                                    style="margin: 0 5px; font-size: 24px;"><span class="fa fa-github"></span></a>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+
+                    <div class="widget-wrap">
+                        <h3 class="widget-title">Archives</h3>
+                        <div class="widget">
+                            <ul class="archive-list">
+                                <li class="archive-list-item"><a class="archive-list-link"
+                                        href="/archives/2025/12/">December 2025</a></li>
+                                <li class="archive-list-item"><a class="archive-list-link"
+                                        href="/archives/2025/11/">November 2025</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="widget-wrap">
+                        <h3 class="widget-title">Recent Posts</h3>
+                        <div class="widget">
+                            <ul>
+
+                                <li>
+                                    <a href="/2025/12/23/kalman-filter-tutorial/">基于RoboMaster比赛自瞄系统的卡尔曼滤波器教程</a>
+                                </li>
+
+                                <li>
+                                    <a href="/2025/11/25/hello-world/">博客初始化</a>
+
+                            </ul>
+                        </div>
+                    </div>
+
+
+                </aside>
+
+            </div>
+            <footer id="footer">
+
+                <div class="outer">
+                    <div id="footer-info" class="inner">
+
+                        &copy; 2025 Mingzhe Ye<br>
+                        Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+        <nav id="mobile-nav">
+
+            <a href="/" class="mobile-nav-link">Home</a>
+
+            <a href="/archives" class="mobile-nav-link">Archives</a>
+
+        </nav>
+
+
+
+        <script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+
+        <script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+        <script src="/js/script.js"></script>
+
+
+
+
+
+    </div>
+</body>
+
+</html>
